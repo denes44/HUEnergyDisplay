@@ -70,9 +70,9 @@ jobs:
           fi
           echo "Source tag $SRC_TAG -> $SRC_SHA"
 
+          # Force-update in place: deleting the tag would turn the existing release into a draft
           git tag -f "$ROLLING_TAG" "$SRC_SHA"
-          git push origin ":refs/tags/$ROLLING_TAG" || true
-          git push origin "refs/tags/$ROLLING_TAG"
+          git push --force origin "refs/tags/$ROLLING_TAG"
 
       - name: Fetch source release body
         id: body
@@ -102,7 +102,8 @@ jobs:
           if gh release view "$ROLLING_TAG" >/dev/null 2>&1; then
             gh release edit "$ROLLING_TAG" \
               --title "$ROLLING_TAG" \
-              --notes-file "$BODY_FILE"
+              --notes-file "$BODY_FILE" \
+              --draft=false
           else
             # Target the rolling tag (already moved to the desired commit)
             gh release create "$ROLLING_TAG" \
