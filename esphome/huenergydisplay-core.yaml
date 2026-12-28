@@ -5,7 +5,7 @@
 ##############################################
 
 substitutions:
-  project_version: 1.4.0
+  project_version: 1.4.1
   components_source: github://denes44/HUEnergyDisplay@esphome-${project_version}
   resources: https://raw.githubusercontent.com/denes44/HUEnergyDisplay/refs/tags/esphome-${project_version}/esphome/resources
 
@@ -18,8 +18,6 @@ esphome:
   project:
     name: "denes44.HUEnergyDisplay"
     version: ${project_version}
-  platformio_options:
-    board_build.flash_mode: dio
   on_boot:
     - priority: 600
       then:
@@ -355,7 +353,7 @@ sensor:
     resistor: 10kOhm
     name: Ambient Light
     device_class: illuminance
-    unit_of_measurement: lux
+    unit_of_measurement: lx
     filters:
       - lambda: |-
           return 7.5948489e5f * pow(x, -1.1694006f);
